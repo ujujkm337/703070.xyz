@@ -1,0 +1,90 @@
+{
+  "rule34": {
+    "order": 1,
+    "title": "Rule34 703070",
+    "description": "Быстрый поиск по тегам на rule34.xxx: фильтры, сортировка и удобный просмотр на телефоне и компьютере. 18+.",
+    "tags": ["Развлечения", "Поиск"],
+    "icon": "R34",
+    "kind": "GitHub Pages"
+  },
+  "ai": {
+    "order": 2,
+    "title": "AI",
+    "description": "Личный AI-ассистент и эксперименты с языковыми моделями на домашнем сервере.",
+    "tags": ["AI", "Инструменты"],
+    "icon": "AI",
+    "kind": "Home server"
+  },
+  "agent": {
+    "order": 3,
+    "title": "Agent",
+    "description": "Автоматизация задач и агентные сценарии для повседневных дел.",
+    "tags": ["Автоматизация", "AI"],
+    "icon": "AG",
+    "kind": "Home server"
+  },
+  "vpn": {
+    "order": 4,
+    "title": "VPN",
+    "description": "Панель управления личным VPN и подключениями к домашней сети.",
+    "tags": ["Сеть", "Безопасность"],
+    "icon": "VPN",
+    "kind": "Home server"
+  },
+  "vpnapi": {
+    "order": 5,
+    "title": "VPN API",
+    "description": "API для мониторинга и управления VPN-сервисами.",
+    "tags": ["API", "Сеть"],
+    "icon": "API",
+    "kind": "Home server"
+  },
+  "mail": {
+    "order": 6,
+    "title": "Почта",
+    "description": "Личный почтовый сервис на домашнем сервере.",
+    "tags": ["Почта", "Инфраструктура"],
+    "icon": "@",
+    "kind": "Home server"
+  },
+  "my.mail": {
+    "order": 7,
+    "title": "My Mail",
+    "description": "Веб-интерфейс личной почты.",
+    "tags": ["Почта"],
+    "icon": "@",
+    "kind": "Home server"
+  },
+  "www.mail": {
+    "order": 8,
+    "title": "Mail WWW",
+    "description": "Дополнительный адрес веб-почты и почтовых сервисов.",
+    "tags": ["Почта"],
+    "icon": "M",
+    "kind": "Home server"
+  },
+  "test": {
+    "order": 9,
+    "title": "Test",
+    "description": "Тестовый стенд для новых идей и прототипов.",
+    "tags": ["Dev", "Эксперименты"],
+    "icon": "T",
+    "kind": "Worker"
+  },
+  "lv": {
+    "order": 10,
+    "title": "LV",
+    "description": "Отдельный проект на собственном сервере.",
+    "tags": ["Проект"],
+    "icon": "LV",
+    "kind": "Server"
+  },
+  "ru": {
+    "order": 11,
+    "title": "RU",
+    "description": "Русскоязычный проект на домашнем сервере.",
+    "tags": ["Проект"],
+    "icon": "RU",
+    "kind": "Home server"
+  }
+}
