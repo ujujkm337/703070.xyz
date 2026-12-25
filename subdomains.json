@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-25T09:35:44+00:00",
+  "generatedAt": "2026-12-25T13:59:43+00:00",
   "zone": "703070.xyz",
-  "count": 2,
-  "online": 2,
+  "count": 3,
+  "online": 3,
   "domains": [
     {
       "host": "rule34.703070.xyz",
@@ -22,8 +22,8 @@
       "target": "ujujkm337.github.io",
       "status": "online",
       "httpStatus": 200,
-      "latencyMs": 206,
-      "checkedAt": "2026-12-25T09:35:44+00:00"
+      "latencyMs": 127,
+      "checkedAt": "2026-12-25T13:59:43+00:00"
     },
     {
       "host": "ai.703070.xyz",
@@ -43,8 +43,28 @@
       "target": "ujujkm337.github.io",
       "status": "online",
       "httpStatus": 200,
-      "latencyMs": 228,
-      "checkedAt": "2026-12-25T09:35:44+00:00"
+      "latencyMs": 157,
+      "checkedAt": "2026-12-25T13:59:43+00:00"
+    },
+    {
+      "host": "api.703070.xyz",
+      "sub": "api",
+      "url": "https://api.703070.xyz/",
+      "title": "703070 API — единый API-ключ с автоподбором",
+      "description": "Поддомен api.703070.xyz: Server.",
+      "tags": [
+        "Server"
+      ],
+      "icon": "AP",
+      "kind": "Server",
+      "recordTypes": [
+        "AAAA"
+      ],
+      "target": "100::",
+      "status": "online",
+      "httpStatus": 200,
+      "latencyMs": 85,
+      "checkedAt": "2026-12-25T13:59:43+00:00"
     }
   ]
 }
