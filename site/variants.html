@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>703070.xyz — 19 вариантов дизайна</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#0b0d10;color:#f3f0e8;font-family:Manrope,system-ui,sans-serif;overflow:hidden}
+  body{display:flex;flex-direction:column}
+  .bar{flex:none;background:#101318;border-bottom:1px solid #222a35;padding:10px 16px 8px;z-index:2}
+  .bar-top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1440px;margin:0 auto 8px}
+  .bar-title{display:flex;align-items:center;gap:10px;min-width:0}
+  .dot{width:10px;height:10px;border-radius:50%;background:#ff5a36;flex:none}
+  .bar-title b{font-size:14px;letter-spacing:-.02em;white-space:nowrap}
+  .bar-title span{font-family:'JetBrains Mono',monospace;font-size:10px;color:#8d96a3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar-actions{display:flex;gap:6px;align-items:center;flex:none}
+  .bar-actions button{height:32px;padding:0 11px;border:1px solid #2a3340;border-radius:8px;background:#151a21;color:#f3f0e8;font:600 12px Manrope,sans-serif;cursor:pointer;white-space:nowrap}
+  .bar-actions button:hover{border-color:#ff5a36}
+  .bar-actions button.primary{background:#ff5a36;border-color:#ff5a36;color:#0b0d10}
+  .tabs{display:flex;gap:5px;overflow-x:auto;max-width:1440px;margin:0 auto;padding-bottom:2px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;height:29px;padding:0 10px;border:1px solid #252e3a;border-radius:7px;background:transparent;color:#9aa3b0;font:600 11px Manrope,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+  .tab i{font-family:'JetBrains Mono',monospace;font-style:normal;font-size:9.5px;color:#697382}
+  .tab:hover{color:#fff;border-color:#3b4655}
+  .tab.active{background:#ff5a36;border-color:#ff5a36;color:#0b0d10}
+  .tab.active i{color:#0b0d10;opacity:.7}
+  .stage{flex:1;min-height:0;background:#000}
+  iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+  @media(max-width:640px){
+    .bar{padding:8px 10px 6px}
+    .bar-title span{display:none}
+    .bar-actions button{padding:0 8px;font-size:11px}
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="bar-top">
+    <div class="bar-title"><span class="dot"></span><b>703070.xyz — концепты</b><span id="vname">01 · Ink Editorial</span></div>
+    <div class="bar-actions">
+      <button id="prev" type="button">← Назад</button>
+      <button id="next" type="button">Далее →</button>
+      <button id="open" class="primary" type="button">Открыть ↗</button>
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+</div>
+<div class="stage"><iframe id="frame" title="Превью варианта"></iframe></div>
+
+<script>
+const S = '<' + 'script>';
+const E = '<' + '/script>';
+
+const domains = [
+  {name:'Rule34 703070',badge:'R34',host:'rule34.703070.xyz',desc:'Поиск по тегам rule34.xxx: фильтры, сортировка и удобный просмотр на телефоне.',tags:['Развлечения','Поиск'],ms:124,url:'https://rule34.703070.xyz/'},
+  {name:'AI',badge:'AI',host:'ai.703070.xyz',desc:'Личный AI-ассистент и эксперименты с языковыми моделями на домашнем сервере.',tags:['AI','Инструменты'],ms:98,url:'https://ai.703070.xyz/'},
+  {name:'Agent',badge:'AG',host:'agent.703070.xyz',desc:'Автоматизация задач и агентные сценарии для повседневных дел.',tags:['Автоматизация','AI'],ms:142,url:'https://agent.703070.xyz/'},
+  {name:'VPN',badge:'VPN',host:'vpn.703070.xyz',desc:'Панель управления личным VPN и подключениями к домашней сети.',tags:['Сеть','Безопасность'],ms:86,url:'https://vpn.703070.xyz/'},
+  {name:'Почта',badge:'@',host:'mail.703070.xyz',desc:'Личный почтовый сервис на домашнем сервере.',tags:['Почта','Инфраструктура'],ms:91,url:'https://mail.703070.xyz/'},
+  {name:'Test',badge:'T',host:'test.703070.xyz',desc:'Тестовый стенд для новых идей и прототипов.',tags:['Dev','Эксперименты'],ms:73,url:'https://test.703070.xyz/'}
+];
+
+function page(title, fonts, css, body, script){
+  return '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title>'+
+    '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'+
+    '<link href="https://fonts.googleapis.com/css2?'+fonts+'&display=swap" rel="stylesheet"><style>'+css+'</style></head><body>'+body+S+
+    'const DATA='+JSON.stringify(domains)+';'+script+E+'</body></html>';
+}
+
+const variants = [];
+
+/* 01 Ink Editorial */
+variants.push({name:'Ink Editorial', build:()=>page('Ink', 'family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700', `
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0d10;color:#f3f0e8;font-family:Manrope,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+header{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-bottom:1px solid #202833}
+.brand{font-weight:800;font-size:19px;letter-spacing:-.03em}.brand span{color:#ff5a36}
+.meta{font-family:'JetBrains Mono',monospace;font-size:11px;color:#7c8795;letter-spacing:.08em}
+.hero{padding:72px 0 56px;display:grid;grid-template-columns:1.4fr .6fr;gap:30px;align-items:end}
+h1{font-size:clamp(48px,8vw,96px);line-height:.95;letter-spacing:-.055em;font-weight:800}
+h1 em{font-style:normal;color:#ff5a36}
+.hero p{color:#98a1ad;line-height:1.6;max-width:330px;justify-self:end;padding-bottom:8px}
+.hero p b{color:#f3f0e8}
+.list{border-top:1px solid #202833}
+.row{display:grid;grid-template-columns:64px 1.1fr 1fr auto;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid #202833;text-decoration:none;color:inherit;transition:.2s}
+.row:hover{background:#12171d;padding-left:16px;padding-right:16px;margin:0 -16px;border-radius:12px}
+.num{font-family:'JetBrains Mono',monospace;font-size:11px;color:#5f6a78}
+.row h2{font-size:24px;letter-spacing:-.03em;font-weight:700}
+.row .host{font-family:'JetBrains Mono',monospace;font-size:11px;color:#ff5a36;margin-top:4px}
+.row p{font-size:13px;color:#8e97a4;line-height:1.5}
+.arrow{font-size:20px;color:#ff5a36}
+footer{display:flex;justify-content:space-between;padding:26px 0 40px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#5f6a78}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:46px 0 34px}.hero p{justify-self:start}.row{grid-template-columns:36px 1fr auto}.row p{display:none}.wrap{padding:0 18px}}
+`, `
+<div class="wrap">
+  <header><div class="brand">703070<span>.xyz</span></div><div class="meta">ЛИЧНОЕ ПОРТФОЛИО · 2026</div></header>
+  <section class="hero"><h1>Проекты<br>в одном <em>месте.</em></h1><p>Поддомены собираются автоматически из DNS. Открывай карточку — и ты уже на нужном сервисе. <b>6 сайтов онлайн.</b></p></section>
+  <div class="list" id="list"></div>
+  <footer><span>© 703070.XYZ</span><span>UPDATED AUTOMATICALLY</span></footer>
+</div>`, `
+document.getElementById('list').innerHTML=DATA.map(function(d,i){return '<a class="row" href="'+d.url+'" target="_blank" rel="noopener"><span class="num">0'+(i+1)+'</span><div><h2>'+d.name+'</h2><div class="host">'+d.host+'</div></div><p>'+d.desc+'</p><span class="arrow">↗</span></a>';}).join('');
+`)});
+
+/* 02 Paper Swiss */
+variants.push({name:'Paper Swiss', build:()=>page('Swiss', 'family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700', `
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f2efe7;color:#141414;font-family:Manrope,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:26px 28px 50px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #141414;padding-bottom:14px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.04em}
+.tag{font-family:'JetBrains Mono',monospace;font-size:10px;border:1px solid #141414;padding:4px 8px}
+.hero{display:grid;grid-template-columns:2fr 1fr;gap:20px;padding:44px 0 34px;border-bottom:1px solid #141414}
+h1{font-size:clamp(46px,7.5vw,92px);line-height:.92;letter-spacing:-.06em;font-weight:800}
+.hero p{align-self:end;font-size:14px;line-height:1.55;color:#3d3d3d;border-left:2px solid #e8442a;padding-left:14px}
+.red{color:#e8442a}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#141414;border:1px solid #141414;margin-top:26px}
+.card{background:#f2efe7;padding:26px;text-decoration:none;color:inherit;display:flex;flex-direction:column;min-height:210px;transition:.15s}
+.card:hover{background:#e8442a;color:#fff}
+.card:hover .host,.card:hover .status{color:#fff}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.index{font-family:'JetBrains Mono',monospace;font-size:11px;color:#777}
+.badge{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;border:1px solid currentColor;padding:3px 6px;border-radius:99px}
+.card h2{font-size:28px;letter-spacing:-.04em;margin-top:28px}
+.host{font-family:'JetBrains Mono',monospace;font-size:11px;color:#555;margin-top:3px}
+.card p{font-size:13px;line-height:1.5;color:#555;margin-top:14px;flex:1}
+.card:hover p{color:#fff}
+.status{font-family:'JetBrains Mono',monospace;font-size:10px;color:#1f7a3a;margin-top:16px;display:flex;justify-content:space-between}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+`, `
+<div class="wrap">
+  <header><div class="logo">703070.xyz</div><div class="tag">ПОРТФОЛИО / 06 СЕРВИСОВ</div></header>
+  <section class="hero"><h1>Цифровые<br>сервисы <span class="red">703070</span></h1><p>Личные проекты и инфраструктура на одном домене. Список обновляется автоматически по данным DNS.</p></section>
+  <div class="grid" id="grid"></div>
+</div>`, `
+document.getElementById('grid').innerHTML=DATA.map(function(d,i){return '<a class="card" href="'+d.url+'" target="_blank" rel="noopener"><div class="top"><span class="index">0'+(i+1)+' / 06</span><span class="badge">'+d.badge+'</span></div><h2>'+d.name+'</h2><div class="host">'+d.host+'</div><p>'+d.desc+'</p><div class="status"><span>● 200 OK</span><span>'+d.ms+' ms ↗</span></div></a>';}).join('');
+`)});
+
+/* 03 Terminal */
+variants.push({name:'Terminal', build:()=>page('Terminal', 'family=JetBrains+Mono:wght@400;500;700', `
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#060a07;color:#a9f5b9;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;overflow-x:hidden}
+body:after{content:'';position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);opacity:.5}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 22px 50px;position:relative;z-index:1}
+.bar{display:flex;justify-content:space-between;border-bottom:1px dashed #23593a;padding-bottom:10px;color:#4f9b69;font-size:11px}
+.prompt{margin-top:26px;font-size:13px}
+.prompt b{color:#eaffef}.cursor{display:inline-block;width:8px;height:15px;background:#61ff8a;vertical-align:middle;animation:blink 1s step-end infinite;margin-left:3px}
+@keyframes blink{50%{opacity:0}}
+.hero{padding:26px 0 18px}
+.hero h1{font-size:clamp(30px,5vw,58px);color:#eaffef;line-height:1.05;letter-spacing:-.04em;font-weight:700}
+.hero h1 span{color:#61ff8a}
+.hero p{color:#5e9d72;max-width:620px;margin-top:14px}
+.out{margin-top:18px}
+.line{display:grid;grid-template-columns:74px 52px 1.2fr 1.4fr 70px;gap:12px;align-items:center;padding:10px 8px;border-bottom:1px solid #102c1a;text-decoration:none;color:inherit}
+.line:hover{background:#0d2415;color:#eaffef}
+.ok{color:#61ff8a}.name{color:#eaffef;font-weight:700}.host{color:#72b887}.desc{color:#5e9d72;font-size:11.5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.ms{text-align:right;color:#4f9b69;font-size:11px}
+.foot{margin-top:22px;color:#3f7a55;font-size:11px}
+@media(max-width:760px){.line{grid-template-columns:62px 1fr 54px}.line .badge,.line .desc{display:none}.bar span:last-child{display:none}}
+`, `
+<div class="wrap">
+  <div class="bar"><span>root@703070:~</span><span>uptime check: just now</span></div>
+  <div class="prompt">root@703070:~$ ls ./subdomains <span class="cursor"></span></div>
+  <section class="hero"><h1>703070<span>.xyz</span></h1><p>// личные сервисы, проекты и эксперименты. Все узлы проверяются автоматически, в списке только отвечающие HTTP 200.</p></section>
+  <div class="out" id="out"></div>
+  <div class="foot">$ 6 directories listed · last scan: 2026-12-25 · status 200 OK</div>
+</div>`, `
+document.getElementById('out').innerHTML=DATA.map(function(d,i){return '<a class="line" href="'+d.url+'" target="_blank" rel="noopener"><span class="ok">[200]</span><span class="name">'+d.badge+'</span><span class="name">'+d.name+'<div class="host">'+d.host+'</div></span><span class="desc">'+d.desc+'</span><span class="ms">'+d.ms+'ms ↗</span></a>';}).join('');
+`)});
+
+/* 04 Bento */
+variants.push({name:'Bento Grid', build:()=>page('Bento', 'family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500', `
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0e1014;color:#f5f2ea;font-family:Manrope,sans-serif}
+.wrap{max-width:1140px;margin:0 auto;padding:28px 22px 48px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.04em}.brand span{color:#ff5a36}
+.pill{font-family:'JetBrains Mono',monospace;font-size:10px;color:#9aa2ae;border:1px solid #262c36;border-radius:99px;padding:6px 11px}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:12px}
+.cell{position:relative;border:1px solid #252c36;border-radius:22px;background:#14181f;padding:22px;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:.2s}
+.cell:hover{border-color:#ff5a36;transform:translateY(-2px)}
+.hero{grid-column:span 2;grid-row:span 2;background:linear-gradient(145deg,#ff5a36,#ff784f);color:#0c0e11;border-color:#ff5a36;padding:28px}
+.hero .big{font-size:clamp(36px,5vw,62px);font-weight:800;line-height:.95;letter-spacing:-.055em}
+.hero p{color:#34130b;max-width:420px;font-weight:600;margin-top:14px}
+.hero .num{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700}
+.cell .icon{width:40px;height:40px;border-radius:12px;background:#1d232d;border:1px solid #2a3340;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#ff5a36}
+.hero .icon{background:rgba(0,0,0,.12);border-color:rgba(0,0,0,.15);color:#0c0e11}
+.cell h2{font-size:20px;letter-spacing:-.03em}.cell .host{font-family:'JetBrains Mono',monospace;font-size:10px;color:#7f8997;margin-top:3px}
+.cell p{font-size:12.5px;line-height:1.45;color:#8f98a5}
+.cell.wide{grid-column:span 2}
+.arrow{position:absolute;top:20px;right:22px;color:#5e6875;font-size:17px}.cell:hover .arrow{color:#ff5a36}.hero .arrow{color:#0c0e11}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:4px 8px;border-radius:7px;background:#1b212a;color:#98a2af}
+.hero .tag{background:rgba(0,0,0,.14);color:#0c0e11}
+@media(max-width:860px){.bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:auto}.hero{grid-column:span 2;grid-row:auto}.cell{min-height:170px}.cell.wide{grid-column:span 2}}
+@media(max-width:520px){.bento{grid-template-columns:1fr}.hero,.cell.wide{grid-column:span 1}}
+`, `
+<div class="wrap">
+  <header><div class="brand">703070<span>.xyz</span></div><div class="pill">6 СЕРВИСОВ · ВСЕ ОНЛАЙН</div></header>
+  <div class="bento" id="bento"></div>
+</div>`, `
+var b=document.getElementById('bento');
+var hero='<a class="cell hero" href="https://rule34.703070.xyz" target="_blank" rel="noopener"><span class="arrow">↗</span><span class="num">ПОРТФОЛИО / 703070</span><div><div class="big">Все проекты<br>в одном месте.</div><p>Автоматическая витрина поддоменов: только живые сервисы, без ручной возни.</p></div><div class="badge-row"><span class="tag">Автообновление</span><span class="tag">HTTP 200</span></div></a>';
+b.innerHTML=hero+DATA.map(function(d,i){var w=(i===0||i===3)?' wide':'';return '<a class="cell'+w+'" href="'+d.url+'" target="_blank" rel="noopener"><span class="arrow">↗</span><div class="icon">'+d.badge+'</div><div><h2>'+d.name+'</h2><div class="host">'+d.host+'</div></div><p>'+d.desc+'</p></a>';}).join('');
+`)});
+
+/* 05 Glass Aurora */
+variants.push({name:'Glass Aurora', build:()=>page('Aurora', 'family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500', `
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:#070a10;color:#f4f6f8;font-family:Manrope,sans-serif;overflow-x:hidden;position:relative}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.45;pointer-events:none}
+.b1{width:460px;height:460px;background:#0ea5e9;top:-160px;left:-100px}
+.b2{width:420px;height:420px;background:#ff5a36;bottom:-160px;right:-120px;opacity:.32}
+.b3{width:300px;height:300px;background:#14b8a6;top:40%;left:55%;opacity:.2}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:28px 24px 50px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.05);backdrop-filter:blur(16px)}
+.brand{font-weight:800;font-size:18px}.brand span{color:#ff5a36}
+nav{display:flex;gap:16px;font-size:12px;color:#a8b4c4}
+nav a{color:inherit;text-decoration:none}
+.hero{text-align:center;padding:84px 10px 50px}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;color:#7dd3fc;text-transform:uppercase}
+h1{font-size:clamp(42px,7vw,78px);font-weight:800;letter-spacing:-.05em;line-height:1.02;margin-top:14px}
+h1 span{background:linear-gradient(90deg,#7dd3fc,#ff5a36);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:520px;margin:18px auto 0;color:#a9b6c6;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{padding:24px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(255,255,255,.055);backdrop-filter:blur(18px);text-decoration:none;color:inherit;display:flex;flex-direction:column;min-height:220px;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(125,211,252,.55);background:rgba(255,255,255,.09)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.badge{width:42px;height:42px;border-radius:13px;background:rgba(125,211,252,.12);border:1px solid rgba(125,211,252,.3);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#7dd3fc}
+.dot{font-family:'JetBrains Mono',monospace;font-size:10px;color:#5eead4}
+.card h2{margin-top:28px;font-size:21px;letter-spacing:-.03em}
+.host{font-family:'JetBrains Mono',monospace;font-size:10px;color:#8394a8;margin-top:3px}
+.card p{font-size:13px;line-height:1.5;color:#98a8bb;margin-top:12px;flex:1}
+.foot{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10px;color:#718198;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}nav{display:none}.hero{padding:56px 0 34px}}
+`, `
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="wrap">
+  <header><div class="brand">703070<span>.xyz</span></div><nav><a href="#">Сервисы</a><a href="#">О сайте</a><a href="#">GitHub ↗</a></nav></header>
+  <section class="hero"><div class="eyebrow">ЛИЧНАЯ ИНФРАСТРУКТУРА</div><h1>Твои проекты.<br><span>На одной волне.</span></h1><p>Красивая витрина для поддоменов 703070.xyz. Всё собирается автоматически и обновляется само.</p></section>
+  <div class="grid" id="grid"></div>
+</div>`, `
+document.getElementById('grid').innerHTML=DATA.map(function(d){return '<a class="card" href="'+d.url+'" target="_blank" rel="noopener"><div class="top"><div class="badge">'+d.badge+'</div><div class="dot">● 200 OK</div></div><h2>'+d.name+'</h2><div class="host">'+d.host+'</div><p>'+d.desc+'</p><div class="foot"><span>'+d.tags.join(' · ')+'</span><span>'+d.ms+' ms ↗</span></div></a>';}).join('');
+`)});
+
+/* 06 Neo Brutalist */
+variants.push({name:'Neo Brutalist', build:()=>page('Brutal', 'family=Archivo+Black&family=Manrope:wght@500;700;800&family=JetBrains+Mono:wght@700', `
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ffd84d;color:#111;font-family:Manrope,sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:22px 20px 54px}
+header{display:flex;justify-content:space-between;align-items:center;border:3px solid #111;background:#fff;padding:12px 18px;box-shadow:6px 6px 0 #111;margin-bottom:28px}
+.logo{font-family:'Archivo Black',sans-serif;font-size:20px;letter-spacing:-.03em}
+.nav{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700}
+.hero{border:3px solid #111;background:#2f6bff;color:#fff;padding:40px 34px;box-shadow:10px 10px 0 #111;margin-bottom:30px}
+.hero h1{font-family:'Archivo Black',sans-serif;font-size:clamp(44px,8vw,108px);line-height:.88;letter-spacing:-.04em;text-transform:uppercase}
+.hero h1 span{-webkit-text-stroke:2px #fff;color:transparent}
+.hero p{font-weight:700;max-width:560px;margin-top:22px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{border:3px solid #111;background:#fff;box-shadow:7px 7px 0 #111;padding:20px;text-decoration:none;color:inherit;display:flex;flex-direction:column;min-height:230px;transition:.12s}
+.card:hover{transform:translate(-4px,-4px);box-shadow:11px 11px 0 #111;background:#ffd84d}
+.card:nth-child(2n){background:#ff8fa3}
+.card:nth-child(2n):hover{background:#ffd84d}
+.top{display:flex;justify-content:space-between;align-items:center}
+.badge{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;background:#111;color:#fff;padding:5px 8px}
+.arrow{font-size:22px;font-weight:800}
+.card h2{font-family:'Archivo Black',sans-serif;font-size:27px;letter-spacing:-.03em;text-transform:uppercase;margin-top:26px;line-height:1}
+.host{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;margin-top:7px;opacity:.65}
+.card p{font-size:13px;line-height:1.45;font-weight:600;margin-top:14px;flex:1}
+.ok{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;border-top:2px solid #111;padding-top:10px;margin-top:14px;display:flex;justify-content:space-between}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.hero{padding:28px 20px;box-shadow:6px 6px 0 #111}}
+`, `
+<div class="wrap">
+  <header><div class="logo">703070.xyz</div><div class="nav">ПОРТФОЛИО / 2026</div></header>
+  <section class="hero"><h1>МОИ<br><span>ПРОЕКТЫ</span></h1><p>Всё, что живёт на поддоменах 703070.xyz. Только рабочие ссылки, статус 200 и никакой скуки.</p></section>
+  <div class="grid" id="grid"></div>
+</div>`, `
+document.getElementById('grid').innerHTML=DATA.map(function(d){return '<a class="card" href="'+d.url+'" target="_blank" rel="noopener"><div class="top"><span class="badge">'+d.badge+'</span><span class="arrow">↗</span></div><h2>'+d.name+'</h2><div class="host">'+d.host+'</div><p>'+d.desc+'</p><div class="ok"><span>200 OK</span><span>'+d.ms+' MS</span></div></a>';}).join('');
+`)});
+
+/* 07 Minimal Mono */
+variants.push({name:'Minimal Mono', build:()=>page('Minimal', 'family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500', `
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fbfbf8;color:#111;font-family:Inter,Manrope,sans-serif;font-size:14px}
+.wrap{max-width:920px;margin:0 auto;padding:34px 24px 60px}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid #dcdcd4;font-family:'JetBrains Mono',monospace;font-size:11px;color:#666}
+header b{color:#111;font-weight:500}
+.hero{padding:86px 0 64px}
+.hero .k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:#999;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,64px);font-weight:600;letter-spacing:-.055em;line-height:1.05;margin-top:14px;max-width:680px}
+.hero p{margin-top:18px;max-width:460px;color:#666;line-height:1.65;font-size:14px}
+.index{border-top:1px solid #111}
+.row{display:grid;grid-template-columns:44px 1fr auto 70px;gap:16px;align-items:baseline;padding:20px 4px;border-bottom:1px solid #dcdcd4;text-decoration:none;color:inherit;transition:.15s}
+.row:hover{padding-left:12px;padding-right:12px;background:#f2f1ea}
+.i{font-family:'JetBrains Mono',monospace;font-size:10px;color:#999}
+.main b{display:block;font-size:18px;font-weight:600;letter-spacing:-.025em}
+.main span{font-family:'JetBrains Mono',monospace;font-size:11px;color:#888}
+.desc{color:#777;font-size:12.5px;max-width:320px;line-height:1.5}
+.arr{font-family:'JetBrains Mono',monospace;font-size:11px;color:#111;text-align:right}
+.row:hover .arr{color:#e8442a}
+footer{margin-top:34px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10px;color:#999}
+@media(max-width:680px){.row{grid-template-columns:32px 1fr 26px}.desc{display:none}.hero{padding:54px 0 40px}}
+`, `
+<div class="wrap">
+  <header><b>703070.xyz</b><span>ПОРТФОЛИО · 06 САЙТОВ</span></header>
+  <section class="hero"><div class="k">Личные проекты и сервисы</div><h1>Спокойный список того, что я делаю.</h1><p>Поддомены собираются из DNS автоматически. Тут остаются только те, что отвечают HTTP 200.</p></section>
+  <div class="index" id="index"></div>
+  <footer><span>© 2026 703070.xyz</span><span>ОБНОВЛЕНО АВТОМАТИЧЕСКИ</span></footer>
+</div>`, `
+document.getElementById('index').innerHTML=DATA.map(function(d,i){return '<a class="row" href="'+d.url+'" target="_blank" rel="noopener"><span class="i">0'+(i+1)+'</span><div class="main"><b>'+d.name+'</b><span>'+d.host+'</span></div><span class="desc">'+d.desc+'</span><span class="arr">'+d.ms+'ms ↗</span></a>';}).join('');
+`)});
+
+/* 08 Magazine */
+variants.push({name:'Magazine', build:()=>page('Magazine', 'family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500', `
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f5efe3;color:#1c1815;font-family:Manrope,sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:22px 28px 54px}
+header{display:flex;justify-content:space-between;align-items:baseline;border-top:3px solid #1c1815;border-bottom:1px solid #1c1815;padding:12px 0;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em}
+header b{font-family:'Playfair Display',serif;font-size:22px;letter-spacing:-.02em}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:34px;padding:44px 0 34px;border-bottom:1px solid #1c1815;align-items:end}
+h1{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(44px,7vw,86px);line-height:.98;letter-spacing:-.04em}
+h1 em{color:#9b2c1f}
+.hero p{font-size:14.5px;line-height:1.7;color:#4b433c;border-left:2px solid #9b2c1f;padding-left:18px}
+.featured{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;padding:34px 0;border-bottom:1px solid #1c1815}
+.cover{min-height:300px;background:#1c1815;color:#f5efe3;padding:26px;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.cover:after{content:'R34';position:absolute;right:-18px;bottom:-36px;font-family:'Playfair Display',serif;font-size:180px;font-weight:700;color:rgba(255,90,54,.35);line-height:1}
+.cover small{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:#ff8f72}
+.cover h2{font-family:'Playfair Display',serif;font-size:44px;line-height:1;letter-spacing:-.03em;position:relative;z-index:1}
+.cover p{color:#cfc6ba;font-size:13px;max-width:360px;position:relative;z-index:1}
+.side{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.side-item{border-bottom:1px solid #cfc6ba;padding-bottom:16px;text-decoration:none;color:inherit}
+.side-item:last-child{border:none}
+.side-item .k{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:#9b2c1f}
+.side-item h3{font-family:'Playfair Display',serif;font-size:25px;letter-spacing:-.02em;margin-top:4px}
+.side-item p{font-size:12.5px;color:#655c54;line-height:1.5;margin-top:4px}
+.side-item:hover h3{color:#9b2c1f}
+.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;padding-top:28px}
+.art{text-decoration:none;color:inherit;display:flex;gap:16px}
+.art .n{font-family:'Playfair Display',serif;font-size:34px;color:#9b2c1f;line-height:1}
+.art h3{font-family:'Playfair Display',serif;font-size:24px;line-height:1.15;letter-spacing:-.02em}
+.art .u{font-family:'JetBrains Mono',monospace;font-size:10px;color:#7a7067;margin-top:4px}
+.art p{font-size:13px;color:#5a524b;line-height:1.55;margin-top:8px}
+.art:hover h3{text-decoration:underline}
+@media(max-width:780px){.hero,.featured,.cols{grid-template-columns:1fr}.wrap{padding:18px 18px 40px}.cover{min-height:260px}}
+`, `
+<div class="wrap">
+  <header><b>703070</b><span>ПОРТФОЛИО · ВЫПУСК 2026</span></header>
+  <section class="hero"><h1>Проекты, которые <em>стоят</em> внимания.</h1><p>Личное издание о сервисах на поддоменах 703070.xyz. Список обновляется сам, остаются только живые ссылки со статусом 200.</p></section>
+  <div class="featured" id="featured"></div>
+  <div class="cols" id="cols"></div>
+</div>`, `
+var f=DATA[0];document.getElementById('featured').innerHTML='<a class="cover" href="'+f.url+'" target="_blank" rel="noopener"><small>ГЛАВНЫЙ МАТЕРИАЛ</small><h2>'+f.name+'</h2><p>'+f.desc+'</p></a><div class="side">'+DATA.slice(1,4).map(function(d){return '<a class="side-item" href="'+d.url+'" target="_blank" rel="noopener"><div class="k">'+d.tags[0].toUpperCase()+' · 200 OK</div><h3>'+d.name+'</h3><p>'+d.desc+'</p></a>';}).join('')+'</div>';
+document.getElementById('cols').innerHTML=DATA.slice(4).map(function(d,i){return '<a class="art" href="'+d.url+'" target="_blank" rel="noopener"><span class="n">0'+(i+5)+'</span><div><h3>'+d.name+'</h3><div class="u">'+d.host+'</div><p>'+d.desc+'</p></div></a>';}).join('');
+`)});
+
+/* 09 Blueprint */
+variants.push({name:'Blueprint', build:()=>page('Blueprint', 'family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@500;700;800', `
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#071a2e;color:#d6f2ff;font-family:'JetBrains Mono',monospace;background-image:linear-gradient(rgba(99,216,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(99,216,255,.08) 1px,transparent 1px);background-size:26px 26px}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 24px 52px}
+header{display:flex;justify-content:space-between;border-bottom:1px solid rgba(99,216,255,.45);padding-bottom:12px;font-size:10px;letter-spacing:.1em;color:#63d8ff}
+.hero{padding:56px 0 36px;border-bottom:1px dashed rgba(99,216,255,.35)}
+.hero .k{font-size:10px;letter-spacing:.16em;color:#63d8ff}
+h1{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(38px,6.5vw,76px);line-height:1;letter-spacing:-.05em;margin-top:14px;color:#effaff}
+h1 span{color:#63d8ff}
+.hero p{font-family:Manrope,sans-serif;color:#8fc6df;max-width:540px;margin-top:16px;line-height:1.6;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.node{position:relative;border:1px solid rgba(99,216,255,.4);padding:22px;text-decoration:none;color:inherit;background:rgba(7,26,46,.72);transition:.18s}
+.node:before,.node:after{content:'+';position:absolute;color:#63d8ff;font-size:12px;line-height:1}
+.node:before{top:-7px;left:-5px}.node:after{bottom:-6px;right:-4px}
+.node:hover{border-color:#63d8ff;background:rgba(12,44,72,.85);transform:translateY(-2px)}
+.node .id{font-size:10px;color:#63d8ff;display:flex;justify-content:space-between}
+.node h2{font-family:Manrope,sans-serif;font-weight:800;font-size:23px;letter-spacing:-.03em;margin-top:20px}
+.node .host{font-size:10px;color:#7bb8d4;margin-top:4px}
+.node p{font-family:Manrope,sans-serif;font-size:12.5px;line-height:1.5;color:#8fc6df;margin-top:12px}
+.node .st{margin-top:16px;padding-top:10px;border-top:1px dashed rgba(99,216,255,.3);font-size:10px;color:#63d8ff;display:flex;justify-content:space-between}
+.foot{margin-top:26px;font-size:10px;color:#5d9dbd;display:flex;gap:22px;flex-wrap:wrap}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}}
+`, `
+<div class="wrap">
+  <header><span>SCHEMA: 703070.XYZ</span><span>REV. 2026 · SCALE 1:1</span></header>
+  <section class="hero"><div class="k">СХЕМА ДОМАШНЕЙ ИНФРАСТРУКТУРЫ</div><h1>Узлы сети <span>703070</span></h1><p>Каждый поддомен — отдельный узел. Схема собирается автоматически из DNS, в списке только активные направления с кодом 200.</p></section>
+  <div class="grid" id="grid"></div>
+  <div class="foot"><span>NODES: 6</span><span>PROTOCOL: HTTPS</span><span>STATUS: ALL ONLINE</span></div>
+</div>`, `
+document.getElementById('grid').innerHTML=DATA.map(function(d,i){return '<a class="node" href="'+d.url+'" target="_blank" rel="noopener"><div class="id"><span>NODE_0'+(i+1)+'</span><span>↗</span></div><h2>'+d.name+'</h2><div class="host">'+d.host+'</div><p>'+d.desc+'</p><div class="st"><span>● 200 OK</span><span>'+d.ms+' ms</span></div></a>';}).join('');
+`)});
+
+/* 10 Retro OS */
+variants.push({name:'Retro OS', build:()=>page('RetroOS', 'family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@400;700', `
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#c9c6b8;color:#1a1a1a;font-family:Manrope,sans-serif;padding:24px;min-height:100vh}
+.desktop{max-width:1100px;margin:0 auto;position:relative}
+.win{border:2px solid #111;background:#e9e6da;box-shadow:4px 4px 0 rgba(0,0,0,.35);margin-bottom:18px}
+.titlebar{display:flex;justify-content:space-between;align-items:center;background:#1d4ed8;color:#fff;padding:7px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700}
+.titlebar .btns{display:flex;gap:4px}
+.titlebar .btns span{width:16px;height:16px;border:1px solid #fff;display:grid;place-items:center;font-size:9px;line-height:1}
+.content{padding:22px}
+.hero h1{font-size:clamp(34px,6vw,62px);line-height:.96;letter-spacing:-.05em;font-weight:800}
+.hero h1 span{color:#1d4ed8}
+.hero p{max-width:520px;color:#4b4a45;margin-top:12px;font-size:14px;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.icon{border:2px solid #111;background:#f7f5ed;padding:16px;text-decoration:none;color:inherit;box-shadow:3px 3px 0 #111;display:flex;flex-direction:column;min-height:170px;transition:.1s}
+.icon:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #111;background:#fff}
+.icon .glyph{width:38px;height:38px;border:2px solid #111;background:#ffd84d;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:11px}
+.icon h2{font-size:19px;letter-spacing:-.03em;margin-top:16px}
+.icon .host{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#666;margin-top:2px;word-break:break-all}
+.icon p{font-size:12px;color:#555;line-height:1.45;margin-top:8px;flex:1}
+.icon .st{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#15803d;margin-top:10px;display:flex;justify-content:space-between}
+.taskbar{position:sticky;bottom:10px;display:flex;justify-content:space-between;align-items:center;border:2px solid #111;background:#e9e6da;padding:6px 10px;font-family:'JetBrains Mono',monospace;font-size:10px;box-shadow:3px 3px 0 rgba(0,0,0,.3)}
+.start{background:#1d4ed8;color:#fff;padding:4px 10px;font-weight:700}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){body{padding:12px}.grid{grid-template-columns:1fr}}
+`, `
+<div class="desktop">
+  <div class="win">
+    <div class="titlebar"><span>703070.exe — Портфолио</span><div class="btns"><span>_</span><span>□</span><span>×</span></div></div>
+    <div class="content"><section class="hero"><h1>Мои сервисы <span>703070</span></h1><p>Добро пожаловать в личную панель. Все сайты на поддоменах собраны в одном окне и проверены на HTTP 200.</p></section></div>
+  </div>
+  <div class="win">
+    <div class="titlebar" style="background:#0f766e"><span>C:\\703070\\subdomains</span><div class="btns"><span>_</span><span>□</span><span>×</span></div></div>
+    <div class="content"><div class="grid" id="grid"></div></div>
+  </div>
+  <div class="taskbar"><span class="start">Пуск</span><span>6 объектов · онлайн</span><span>12:00</span></div>
+</div>`, `
+document.getElementById('grid').innerHTML=DATA.map(function(d){return '<a class="icon" href="'+d.url+'" target="_blank" rel="noopener"><div class="glyph">'+d.badge+'</div><h2>'+d.name+'</h2><div class="host">'+d.host+'</div><p>'+d.desc+'</p><div class="st"><span>● 200 OK</span><span>'+d.ms+'ms</span></div></a>';}).join('');
+`)});
+
+/* 11 Gallery Dark */
+variants.push({name:'Gallery Dark', build:()=>page('Gallery', 'family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500', `
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0c;color:#f2f0eb;font-family:Manrope,sans-serif}
+.wrap{max-width:1140px;margin:0 auto;padding:30px 24px 54px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:42px}
+.brand{font-weight:800;font-size:21px;letter-spacing:-.04em}
+.brand span{color:#ff5a36}
+.chip{font-family:'JetBrains Mono',monospace;font-size:10px;color:#9b9ba1;border:1px solid #2a2a2e;border-radius:99px;padding:7px 12px}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:30px}
+h1{font-size:clamp(38px,6vw,68px);font-weight:800;letter-spacing:-.055em;line-height:.98}
+h1 span{color:#ff5a36}
+.hero p{max-width:340px;color:#9898a0;font-size:13.5px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border-radius:20px;overflow:hidden;background:#141417;border:1px solid #232327;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:.22s}
+.card:hover{transform:translateY(-5px);border-color:#3b3b42;box-shadow:0 22px 44px -24px #000}
+.art{height:132px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:14px}
+.art:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 75% 25%,rgba(255,255,255,.28),transparent 42%),linear-gradient(135deg,#ff5a36,#7c1f0e)}
+.art:after{content:'';position:absolute;width:120px;height:120px;border-radius:50%;border:22px solid rgba(255,255,255,.13);right:-24px;top:-34px}
+.card:nth-child(2) .art:before{background:radial-gradient(circle at 75% 25%,rgba(255,255,255,.25),transparent 42%),linear-gradient(135deg,#2563eb,#0b1c46)}
+.card:nth-child(3) .art:before{background:radial-gradient(circle at 75% 25%,rgba(255,255,255,.25),transparent 42%),linear-gradient(135deg,#0d9488,#052e2b)}
+.card:nth-child(4) .art:before{background:radial-gradient(circle at 75% 25%,rgba(255,255,255,.22),transparent 42%),linear-gradient(135deg,#d97706,#451a03)}
+.card:nth-child(5) .art:before{background:radial-gradient(circle at 75% 25%,rgba(255,255,255,.24),transparent 42%),linear-gradient(135deg,#db2777,#4c0519)}
+.card:nth-child(6) .art:before{background:radial-gradient(circle at 75% 25%,rgba(255,255,255,.24),transparent 42%),linear-gradient(135deg,#7c3aed,#2e1065)}
+.art .badge{position:relative;z-index:1;width:40px;height:40px;border-radius:12px;background:rgba(0,0,0,.35);backdrop-filter:blur(8px);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#fff}
+.body{padding:18px;display:flex;flex-direction:column;flex:1}
+.body h2{font-size:20px;letter-spacing:-.03em}
+.host{font-family:'JetBrains Mono',monospace;font-size:10px;color:#7b7b84;margin-top:3px}
+.body p{font-size:12.5px;line-height:1.5;color:#95959e;margin-top:10px;flex:1}
+.foot{display:flex;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid #222226;font-family:'JetBrains Mono',monospace;font-size:10px;color:#5bd68a}
+.foot span:last-child{color:#7b7b84}
+@media(max-width:880px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.grid{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start}}
+`, `
+<div class="wrap">
+  <header><div class="brand">703070<span>.xyz</span></div><div class="chip">6 ПРОЕКТОВ · 6 ОНЛАЙН</div></header>
+  <section class="hero"><h1>Галерея <span>проектов.</span></h1><p>Визуальная подборка сервисов на поддоменах. Список собирается автоматически, в галерее только рабочие ссылки.</p></section>
+  <div class="grid" id="grid"></div>
+</div>`, `
+document.getElementById('grid').innerHTML=DATA.map(function(d){return '<a class="card" href="'+d.url+'" target="_blank" rel="noopener"><div class="art"><div class="badge">'+d.badge+'</div></div><div class="body"><h2>'+d.name+'</h2><div class="host">'+d.host+'</div><p>'+d.desc+'</p><div class="foot"><span>● 200 OK</span><span>'+d.ms+' ms ↗</span></div></div></a>';}).join('');
+`)});
+
+/* 12 Sidebar Dashboard */
+variants.push({name:'Sidebar Dashboard', build:()=>page('Dashboard', 'family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700', `
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0c0f;color:#f2f0ea;font-family:Manrope,sans-serif}
+.app{display:flex;min-height:100vh}
+.side{width:250px;flex:none;background:#111418;border-right:1px solid #222933;padding:24px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.04em;padding:0 6px}
+.logo span{color:#ff5a36}
+.sub{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#687382;padding:0 6px;margin-top:3px}
+.nav{margin-top:30px;display:flex;flex-direction:column;gap:4px}
+.nav a{display:flex;justify-content:space-between;padding:10px 12px;border-radius:9px;font-size:13px;font-weight:600;color:#96a0ad;text-decoration:none}
+.nav a.on{background:#ff5a36;color:#0c0e11}
+.nav a:not(.on):hover{background:#1a1f27;color:#fff}
+.side-foot{margin-top:auto;padding:14px 10px;border:1px solid #232b35;border-radius:12px;background:#0f1318;font-family:'JetBrains Mono',monospace;font-size:10px;color:#6f7b8a;line-height:1.7}
+.side-foot b{color:#4ade80;font-weight:500}
+.main{flex:1;min-width:0;padding:26px 30px 50px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top h1{font-size:26px;letter-spacing:-.04em}
+.top p{color:#7f8a98;font-size:12.5px;margin-top:2px}
+.search{height:38px;padding:0 14px;border:1px solid #27303b;border-radius:9px;background:#11151a;color:#9aa4b1;font-size:12px;display:flex;align-items:center;gap:8px;min-width:220px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.stat{border:1px solid #222a34;border-radius:13px;background:#11151a;padding:16px}
+.stat .k{font-family:'JetBrains Mono',monospace;font-size:9px;color:#6f7b8a;letter-spacing:.08em;text-transform:uppercase}
+.stat .v{font-size:26px;font-weight:800;letter-spacing:-.03em;margin-top:6px}
+.table{margin-top:22px;border:1px solid #222a34;border-radius:14px;overflow:hidden;background:#0f1318}
+.thead,.trow{display:grid;grid-template-columns:1.2fr 1.1fr .5fr .5fr 40px;gap:14px;align-items:center;padding:14px 18px}
+.thead{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.08em;color:#66727f;background:#12171d;text-transform:uppercase}
+.trow{border-top:1px solid #1d242d;text-decoration:none;color:inherit;transition:.15s}
+.trow:hover{background:#141a21}
+.tname{display:flex;align-items:center;gap:11px;font-weight:700;font-size:14px}
+.ic{width:34px;height:34px;border-radius:9px;background:#1a212a;border:1px solid #2a3440;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#ff5a36;font-weight:700}
+.host{font-family:'JetBrains Mono',monospace;font-size:10px;color:#7c8795}
+.pill{display:inline-flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#4ade80}
+.pill:before{content:'';width:6px;height:6px;border-radius:50%;background:#4ade80}
+.code{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#9aa5b2}
+.arr{color:#ff5a36;text-align:right}
+.desc{grid-column:1/-1;font-size:12px;color:#7e8997;padding-top:0}
+@media(max-width:780px){.side{display:none}.main{padding:18px 14px 40px}.thead,.trow{grid-template-columns:1fr .6fr 30px}.host,.thead .h,.trow .host{display:none}.stats{grid-template-columns:1fr 1fr}}
+`, `
+<div class="app">
+  <aside class="side">
+    <div class="logo">703070<span>.xyz</span></div><div class="sub">ПАНЕЛЬ ПРОЕКТОВ</div>
+    <nav class="nav"><a class="on" href="#">Все сервисы <span>6</span></a><a href="#">Онлайн <span>6</span></a><a href="#">О сайте</a><a href="#">GitHub ↗</a></nav>
+    <div class="side-foot">СТАТУС СИСТЕМЫ<br><b>● Все сервисы доступны</b><br>Проверка HTTP 200</div>
+  </aside>
+  <main class="main">
+    <div class="top"><div><h1>Сервисы</h1><p>Автоматически собранный список поддоменов 703070.xyz</p></div><div class="search">⌕ Найти сервис…</div></div>
+    <div class="stats"><div class="stat"><div class="k">Всего сервисов</div><div class="v">6</div></div><div class="stat"><div class="k">Онлайн</div><div class="v" style="color:#4ade80">6</div></div><div class="stat"><div class="k">Обновление</div><div class="v" style="font-size:15px;font-family:'JetBrains Mono',monospace;padding-top:8px">каждые 6 часов</div></div></div>
+    <div class="table"><div class="thead"><span>Сервис</span><span>Адрес</span><span>Статус</span><span>Ответ</span><span></span></div><div id="rows"></div></div>
+  </main>
+</div>`, `
+document.getElementById('rows').innerHTML=DATA.map(function(d){return '<a class="trow" href="'+d.url+'" target="_blank" rel="noopener"><div class="tname"><span class="ic">'+d.badge+'</span>'+d.name+'</div><div class="host">'+d.host+'</div><div class="pill">Онлайн</div><div class="code">200 · '+d.ms+' ms</div><div class="arr">↗</div></a>';}).join('');
+`)});
+
+/* 13 Swiss Poster */
+variants.push({name:'Swiss Poster', build:()=>page('Poster', 'family=Archivo+Black&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@500;700', `
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e9e5dc;color:#111;font-family:Manrope,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:20px 24px 50px}
+.top{display:flex;justify-content:space-between;align-items:center;border:2px solid #111;padding:10px 14px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.06em}
+.poster{display:grid;grid-template-columns:1.3fr .7fr;gap:14px;margin-top:14px}
+.black{background:#111;color:#e9e5dc;padding:26px;border:2px solid #111;min-height:300px;display:flex;flex-direction:column;justify-content:space-between}
+.black h1{font-family:'Archivo Black',sans-serif;font-size:clamp(54px,10vw,140px);line-height:.82;letter-spacing:-.06em}
+.orange{background:#ff5a36;border:2px solid #111;padding:26px;display:flex;flex-direction:column;justify-content:space-between;min-height:300px}
+.orange .big{font-family:'Archivo Black',sans-serif;font-size:72px;line-height:.85}
+.orange p{font-size:13px;font-weight:700;line-height:1.45;max-width:260px}
+.rows{margin-top:14px;border:2px solid #111}
+.row{display:grid;grid-template-columns:84px 1.2fr 1fr 70px;align-items:center;gap:16px;padding:16px 18px;border-bottom:2px solid #111;text-decoration:none;color:inherit;transition:.12s}
+.row:last-child{border-bottom:none}
+.row:hover{background:#111;color:#e9e5dc}
+.row:hover .host{color:#ff8f72}
+.n{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700}
+.row h2{font-family:'Archivo Black',sans-serif;font-size:clamp(19px,2.6vw,32px);text-transform:uppercase;letter-spacing:-.03em;line-height:1}
+.host{font-family:'JetBrains Mono',monospace;font-size:10px;color:#555;margin-top:3px}
+.row p{font-size:12.5px;line-height:1.45;color:#444}
+.row:hover p{color:#c9c5bc}
+.arr{text-align:right;font-size:24px;font-weight:800}
+@media(max-width:780px){.poster{grid-template-columns:1fr}.row{grid-template-columns:44px 1fr 28px}.row p{display:none}.black,.orange{min-height:220px}}
+`, `
+<div class="wrap">
+  <div class="top"><span>703070.XYZ</span><span>ПОРТФОЛИО / 06</span></div>
+  <div class="poster">
+    <div class="black"><div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em">ЛИЧНЫЕ ПРОЕКТЫ</div><h1>703070</h1></div>
+    <div class="orange"><div class="big">06</div><p>живых сервисов на поддоменах. Список обновляется сам — только HTTP 200.</p></div>
+  </div>
+  <div class="rows" id="rows"></div>
+</div>`, `
+document.getElementById('rows').innerHTML=DATA.map(function(d,i){return '<a class="row" href="'+d.url+'" target="_blank" rel="noopener"><span class="n">0'+(i+1)+'</span><div><h2>'+d.name+'</h2><div class="host">'+d.host+'</div></div><p>'+d.desc+'</p><span class="arr">↗</span></a>';}).join('');
+`)});
+
+/* 14 Soft Clay */
+variants.push({name:'Soft Clay', build:()=>page('Soft', 'family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500', `
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f1ede6;color:#24211d;font-family:Manrope,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:30px 24px 54px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.brand{font-weight:800;font-size:19px;letter-spacing:-.03em}.brand span{color:#e05a36}
+.pill{font-size:11px;font-weight:700;color:#64806b;background:#e3e9e1;padding:7px 12px;border-radius:99px}
+.hero{text-align:center;padding:34px 0 46px}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;color:#a39a8d;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,66px);font-weight:800;letter-spacing:-.05em;line-height:1.04;margin-top:12px}
+h1 span{color:#e05a36}
+.hero p{max-width:500px;margin:16px auto 0;color:#7a7166;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#f1ede6;border-radius:26px;padding:24px;text-decoration:none;color:inherit;display:flex;flex-direction:column;min-height:220px;box-shadow:9px 9px 18px #d8d1c5,-9px -9px 18px #fffdf8;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:12px 12px 24px #d2cabe,-12px -12px 24px #fffdf8}
+.icon{width:48px;height:48px;border-radius:16px;background:#f1ede6;box-shadow:inset 3px 3px 6px #d8d1c5,inset -3px -3px 6px #fffdf8;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#e05a36}
+.card h2{font-size:21px;letter-spacing:-.03em;margin-top:22px}
+.host{font-family:'JetBrains Mono',monospace;font-size:10px;color:#9b9287;margin-top:3px}
+.card p{font-size:12.5px;line-height:1.5;color:#7d7469;margin-top:10px;flex:1}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#64806b}
+.foot span:last-child{color:#b3aa9e}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.grid{grid-template-columns:1fr}}
+`, `
+<div class="wrap">
+  <header><div class="brand">703070<span>.xyz</span></div><div class="pill">6 сервисов онлайн</div></header>
+  <section class="hero"><div class="eyebrow">ЛИЧНЫЕ ПРОЕКТЫ</div><h1>Уютное место для <span>моих сайтов.</span></h1><p>Мягкая витрина поддоменов 703070.xyz. Всё, что отвечает HTTP 200, автоматически появляется здесь.</p></section>
+  <div class="grid" id="grid"></div>
+</div>`, `
+document.getElementById('grid').innerHTML=DATA.map(function(d){return '<a class="card" href="'+d.url+'" target="_blank" rel="noopener"><div class="icon">'+d.badge+'</div><h2>'+d.name+'</h2><div class="host">'+d.host+'</div><p>'+d.desc+'</p><div class="foot"><span>● 200 OK</span><span>'+d.ms+' ms ↗</span></div></a>';}).join('');
+`)});
+
+/* 15 Acid Mono */
+variants.push({name:'Acid Mono', build:()=>page('Acid', 'family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@700;800', `
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090909;color:#ececec;font-family:'JetBrains Mono',monospace;overflow-x:hidden}
+.marquee{border-bottom:1px solid #252525;overflow:hidden;white-space:nowrap;padding:9px 0;font-size:10px;letter-spacing:.12em;color:#c8ff00;text-transform:uppercase}
+.marquee span{display:inline-block;animation:move 22s linear infinite}
+@keyframes move{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.wrap{max-width:1140px;margin:0 auto;padding:26px 24px 54px}
+header{display:flex;justify-content:space-between;align-items:center}
+.brand{font-family:Manrope,sans-serif;font-weight:800;font-size:19px;letter-spacing:-.04em}.brand span{color:#c8ff00}
+.hdr{font-size:10px;color:#777}
+.hero{padding:64px 0 42px;border-bottom:1px solid #252525}
+h1{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(46px,8vw,96px);line-height:.9;letter-spacing:-.06em;text-transform:uppercase}
+h1 span{color:#c8ff00}
+.hero p{color:#8a8a8a;max-width:520px;margin-top:18px;font-family:Manrope,sans-serif;font-size:14px;line-height:1.6}
+.rows{margin-top:10px}
+.row{display:grid;grid-template-columns:70px 1.2fr 1fr 90px;gap:18px;align-items:center;padding:22px 8px;border-bottom:1px solid #252525;text-decoration:none;color:inherit;transition:.12s}
+.row:hover{background:#c8ff00;color:#090909;padding-left:18px;padding-right:18px}
+.row:hover .host,.row:hover p{color:#090909}
+.n{font-size:11px;color:#666}.row:hover .n{color:#090909}
+.row h2{font-family:Manrope,sans-serif;font-weight:800;font-size:25px;letter-spacing:-.04em;text-transform:uppercase;line-height:1}
+.host{font-size:10px;color:#7a7a7a;margin-top:4px}
+.row p{font-family:Manrope,sans-serif;font-size:12.5px;line-height:1.45;color:#8a8a8a}
+.arr{text-align:right;font-size:20px;color:#c8ff00}.row:hover .arr{color:#090909}
+.foot{display:flex;justify-content:space-between;margin-top:24px;font-size:10px;color:#666}
+@media(max-width:760px){.row{grid-template-columns:42px 1fr 26px}.row p{display:none}}
+`, `
+<div class="marquee"><span>AVAILABLE SERVICES // 703070.XYZ // STATUS 200 // AVAILABLE SERVICES // 703070.XYZ // STATUS 200 // </span></div>
+<div class="wrap">
+  <header><div class="brand">703070<span>.xyz</span></div><div class="hdr">/ 06 SERVICES ONLINE</div></header>
+  <section class="hero"><h1>Мои <span>проекты</span><br>без лишнего.</h1><p>Чёрно-белая витрина поддоменов с кислотным акцентом. Список собирается автоматически, остаются только живые сайты.</p></section>
+  <div class="rows" id="rows"></div>
+  <div class="foot"><span>© 2026 703070.XYZ</span><span>UPDATED AUTOMATICALLY</span></div>
+</div>`, `
+document.getElementById('rows').innerHTML=DATA.map(function(d,i){return '<a class="row" href="'+d.url+'" target="_blank" rel="noopener"><span class="n">0'+(i+1)+'</span><div><h2>'+d.name+'</h2><div class="host">'+d.host+'</div></div><p>'+d.desc+'</p><span class="arr">↗</span></a>';}).join('');
+`)});
+
+/* 16 Newspaper */
+variants.push({name:'Newspaper', build:()=>page('News', 'family=Playfair+Display:wght@600;700;800&family=PT+Serif:wght@400;700&family=JetBrains+Mono:wght@500', `
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#eee9dc;color:#1b1916;font-family:'PT Serif',Georgia,serif}
+.wrap{max-width:1160px;margin:0 auto;padding:18px 24px 50px}
+.masthead{text-align:center;border-bottom:3px double #1b1916;padding:10px 0 14px}
+.masthead h1{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(38px,7vw,74px);letter-spacing:-.03em;line-height:1}
+.masthead .date{display:flex;justify-content:space-between;border-top:1px solid #1b1916;margin-top:12px;padding-top:7px;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase}
+.lead{display:grid;grid-template-columns:1.3fr .7fr;gap:26px;padding:26px 0;border-bottom:1px solid #1b1916}
+.lead h2{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,56px);line-height:1.02;letter-spacing:-.03em}
+.lead h2 span{font-style:italic}
+.lead p{font-size:14px;line-height:1.65;color:#3d3832;margin-top:12px}
+.lead .aside{border-left:1px solid #bdb6a7;padding-left:22px;font-size:13px;line-height:1.6;color:#4a443d}
+.lead .aside b{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;display:block;margin-bottom:6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:1px solid #1b1916}
+.art{padding:22px 22px 24px;border-right:1px solid #bdb6a7;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.art:nth-child(3n){border-right:none}
+.art .sec{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#8b2f23}
+.art h3{font-family:'Playfair Display',serif;font-size:25px;line-height:1.08;letter-spacing:-.02em;margin-top:8px}
+.art .url{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#6d665c;margin-top:6px;word-break:break-all}
+.art p{font-size:13px;line-height:1.55;color:#4a443d;margin-top:10px;flex:1}
+.art .more{margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:#1b1916}
+.art:hover h3{text-decoration:underline}
+@media(max-width:820px){.cards{grid-template-columns:repeat(2,1fr)}.art:nth-child(3n){border-right:1px solid #bdb6a7}.art:nth-child(2n){border-right:none}}
+@media(max-width:560px){.lead{grid-template-columns:1fr}.lead .aside{border-left:none;border-top:1px solid #bdb6a7;padding:14px 0 0}.cards{grid-template-columns:1fr}.art{border-right:none;border-bottom:1px solid #bdb6a7}}
+`, `
+<div class="wrap">
+  <header class="masthead"><h1>The 703070 Times</h1><div class="date"><span>Выпуск № 06</span><span>703070.xyz · Портфолио</span><span>2026</span></div></header>
+  <section class="lead"><div><h2>Все проекты <span>703070</span> — в одной газете.</h2><p>Личные сервисы, эксперименты и полезные инструменты на поддоменах. Список обновляется автоматически: в номере только сайты, которые отвечают HTTP 200.</p></div><div class="aside"><b>ОТ РЕДАКЦИИ</b>Каждый поддомен проверяется по HTTPS, а свежие материалы появляются здесь сами, без ручного редактирования.</div></section>
+  <div class="cards" id="cards"></div>
+</div>`, `
+document.getElementById('cards').innerHTML=DATA.map(function(d){return '<a class="art" href="'+d.url+'" target="_blank" rel="noopener"><div class="sec">'+d.tags[0].toUpperCase()+' · 200 OK</div><h3>'+d.name+'</h3><div class="url">'+d.host+'</div><p>'+d.desc+'</p><div class="more">Читать далее ↗</div></a>';}).join('');
+`)});
+
+/* 17 Timeline */
+variants.push({name:'Timeline', build:()=>page('Timeline', 'family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700', `
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0c0f13;color:#f2f0ea;font-family:Manrope,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 24px 54px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:50px}
+.brand{font-weight:800;font-size:19px;letter-spacing:-.04em}.brand span{color:#ff5a36}
+.hdr{font-family:'JetBrains Mono',monospace;font-size:10px;color:#768190}
+.hero{text-align:center;margin-bottom:44px}
+.hero .k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;color:#ff5a36}
+h1{font-size:clamp(36px,6vw,62px);font-weight:800;letter-spacing:-.05em;line-height:1.03;margin-top:12px}
+.hero p{max-width:520px;margin:16px auto 0;color:#8f99a6;line-height:1.6;font-size:14px}
+.timeline{position:relative;padding:10px 0}
+.timeline:before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:#242d38}
+.item{position:relative;width:50%;padding:0 34px 22px 0;text-decoration:none;color:inherit;display:block}
+.item:nth-child(even){margin-left:50%;padding:0 0 22px 34px}
+.item:after{content:'';position:absolute;top:24px;right:-5px;width:9px;height:9px;border-radius:50%;background:#ff5a36;box-shadow:0 0 0 4px #0c0f13,0 0 0 5px #ff5a36}
+.item:nth-child(even):after{right:auto;left:-5px}
+.card{border:1px solid #242d38;background:#12171d;border-radius:14px;padding:20px;transition:.2s}
+.item:hover .card{border-color:#ff5a36;transform:translateY(-2px)}
+.meta{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#ff5a36}
+.card h2{font-size:21px;letter-spacing:-.03em;margin-top:10px}
+.host{font-family:'JetBrains Mono',monospace;font-size:10px;color:#798492;margin-top:3px}
+.card p{font-size:12.5px;line-height:1.5;color:#8d98a5;margin-top:10px}
+.st{display:flex;justify-content:space-between;margin-top:14px;padding-top:10px;border-top:1px solid #202832;font-family:'JetBrains Mono',monospace;font-size:10px;color:#4ade80}
+.st span:last-child{color:#798492}
+@media(max-width:700px){.timeline:before{left:5px}.item,.item:nth-child(even){width:100%;margin-left:0;padding:0 0 18px 26px}.item:after,.item:nth-child(even):after{left:1px;right:auto}}
+`, `
+<div class="wrap">
+  <header><div class="brand">703070<span>.xyz</span></div><div class="hdr">06 СЕРВИСОВ · 2026</div></header>
+  <section class="hero"><div class="k">ХРОНОЛОГИЯ ПРОЕКТОВ</div><h1>Что живёт на 703070.xyz</h1><p>Лента поддоменов, собранная автоматически. Только отвечающие сайты, каждый — отдельная остановка.</p></section>
+  <div class="timeline" id="timeline"></div>
+</div>`, `
+document.getElementById('timeline').innerHTML=DATA.map(function(d,i){return '<a class="item" href="'+d.url+'" target="_blank" rel="noopener"><div class="card"><div class="meta"><span>0'+(i+1)+' / '+d.tags[0].toUpperCase()+'</span><span>↗</span></div><h2>'+d.name+'</h2><div class="host">'+d.host+'</div><p>'+d.desc+'</p><div class="st"><span>● 200 OK</span><span>'+d.ms+' ms</span></div></div></a>';}).join('');
+`)});
+
+/* 18 Split Hero */
+variants.push({name:'Split Hero', build:()=>page('Split', 'family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700', `
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0d10;color:#f2f0ea;font-family:Manrope,sans-serif}
+.split{display:grid;grid-template-columns:44% 56%;min-height:100vh}
+.left{background:#ff5a36;color:#0c0e11;padding:34px 40px;display:flex;flex-direction:column;justify-content:space-between;position:sticky;top:0;height:100vh}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.04em}
+.mid .k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;font-weight:700}
+.mid h1{font-size:clamp(44px,6.5vw,86px);font-weight:800;letter-spacing:-.06em;line-height:.9;margin-top:14px}
+.mid p{max-width:340px;margin-top:18px;font-size:14px;font-weight:600;line-height:1.55}
+.stats{display:flex;gap:26px;border-top:1px solid rgba(0,0,0,.25);padding-top:16px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700}
+.stats b{display:block;font-family:Manrope,sans-serif;font-size:25px;font-weight:800;letter-spacing:-.03em}
+.right{padding:34px 40px 50px;background:#0b0d10}
+.right-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#7d8794}
+.right-top span:last-child{color:#4ade80}
+.list{display:flex;flex-direction:column;gap:10px}
+.card{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1px solid #232b35;border-radius:15px;background:#12161c;text-decoration:none;color:inherit;transition:.18s}
+.card:hover{border-color:#ff5a36;background:#161b22;transform:translateX(4px)}
+.ic{width:46px;height:46px;border-radius:12px;background:rgba(255,90,54,.1);border:1px solid rgba(255,90,54,.28);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#ff5a36;flex:none}
+.info{flex:1;min-width:0}
+.info h2{font-size:18px;letter-spacing:-.03em}
+.host{font-family:'JetBrains Mono',monospace;font-size:10px;color:#7d8794;margin-top:2px}
+.info p{font-size:12.5px;color:#8d97a4;line-height:1.45;margin-top:8px}
+.right-side{text-align:right;font-family:'JetBrains Mono',monospace;font-size:10px;color:#5fd48c;flex:none}
+.right-side span{display:block;color:#7d8794;margin-top:6px}
+@media(max-width:820px){.split{grid-template-columns:1fr}.left{position:relative;height:auto;padding:26px 22px}.mid h1{font-size:44px}.stats{display:none}.right{padding:20px 14px 40px}.info p{display:none}}
+`, `
+<div class="split">
+  <aside class="left"><div class="brand">703070.xyz</div><div class="mid"><div class="k">ЛИЧНОЕ ПОРТФОЛИО</div><h1>Проекты<br>рядом.</h1><p>Все поддомены на одном экране. Обновляется автоматически, в списке только живые сайты.</p></div><div class="stats"><div><b>06</b>СЕРВИСОВ</div><div><b>100%</b>ОНЛАЙН</div></div></aside>
+  <main class="right"><div class="right-top"><span>RULE34 · AI · VPN · MAIL</span><span>● ВСЕ ОТВЕЧАЮТ 200</span></div><div class="list" id="list"></div></main>
+</div>`, `
+document.getElementById('list').innerHTML=DATA.map(function(d){return '<a class="card" href="'+d.url+'" target="_blank" rel="noopener"><div class="ic">'+d.badge+'</div><div class="info"><h2>'+d.name+'</h2><div class="host">'+d.host+'</div><p>'+d.desc+'</p></div><div class="right-side">200 OK<span>'+d.ms+' ms ↗</span></div></a>';}).join('');
+`)});
+
+/* 19 Sunset Warm */
+variants.push({name:'Sunset Warm', build:()=>page('Sunset', 'family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500', `
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(900px 520px at 85% -10%,rgba(255,122,69,.34),transparent 62%),radial-gradient(700px 500px at 0% 100%,rgba(251,146,60,.14),transparent 65%),#110d0e;color:#f7f1e8;font-family:Manrope,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 24px 52px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.04em}.brand span{color:#ff8f5e}
+.pill{font-family:'JetBrains Mono',monospace;font-size:10px;padding:7px 12px;border-radius:99px;border:1px solid rgba(255,143,94,.35);background:rgba(255,143,94,.08);color:#ffb08a}
+.hero{padding:32px 0 42px}
+h1{font-size:clamp(42px,7vw,82px);font-weight:800;letter-spacing:-.055em;line-height:.98;max-width:820px}
+h1 span{color:#ff8f5e}
+.hero p{max-width:540px;color:#bfa99d;line-height:1.65;margin-top:18px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{position:relative;padding:26px;border-radius:26px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));backdrop-filter:blur(12px);text-decoration:none;color:inherit;display:flex;flex-direction:column;min-height:220px;overflow:hidden;transition:.22s}
+.card:hover{border-color:rgba(255,143,94,.65);transform:translateY(-4px);box-shadow:0 26px 50px -30px #000}
+.card:first-child{background:linear-gradient(135deg,rgba(255,122,69,.26),rgba(255,255,255,.04))}
+.glow{position:absolute;width:160px;height:160px;border-radius:50%;background:#ff7a45;filter:blur(70px);opacity:.15;right:-40px;top:-50px;pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:center}
+.ic{width:44px;height:44px;border-radius:14px;background:rgba(255,143,94,.12);border:1px solid rgba(255,143,94,.3);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#ff8f5e}
+.arr{color:#b9a296;font-size:18px}
+.card:hover .arr{color:#ff8f5e}
+.card h2{font-size:23px;letter-spacing:-.035em;margin-top:24px}
+.host{font-family:'JetBrains Mono',monospace;font-size:10px;color:#a58e83;margin-top:3px}
+.card p{font-size:13px;line-height:1.55;color:#b9a69c;margin-top:11px;flex:1}
+.foot{display:flex;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.09);font-family:'JetBrains Mono',monospace;font-size:10px;color:#8fe0aa}
+.foot span:last-child{color:#a58e83}
+footer{margin-top:34px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10px;color:#8f7a70}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.wrap{padding:20px 16px 40px}.hero{padding:18px 0 30px}}
+`, `
+<div class="wrap">
+  <header><div class="brand">703070<span>.xyz</span></div><div class="pill">06 СЕРВИСОВ · ОНЛАЙН</div></header>
+  <section class="hero"><h1>Тёплый уголок для <span>моих проектов.</span></h1><p>Поддомены собираются автоматически, проверяются по HTTPS и остаются на витрине, только пока отвечают 200.</p></section>
+  <div class="grid" id="grid"></div>
+  <footer><span>© 2026 703070.XYZ</span><span>ОБНОВЛЕНО АВТОМАТИЧЕСКИ</span></footer>
+</div>`, `
+document.getElementById('grid').innerHTML=DATA.map(function(d){return '<a class="card" href="'+d.url+'" target="_blank" rel="noopener"><div class="glow"></div><div class="top"><div class="ic">'+d.badge+'</div><span class="arr">↗</span></div><h2>'+d.name+'</h2><div class="host">'+d.host+'</div><p>'+d.desc+'</p><div class="foot"><span>● 200 OK</span><span>'+d.ms+' ms</span></div></a>';}).join('');
+`)});
+
+/* Outer app */
+const frame = document.getElementById('frame');
+const tabs = document.getElementById('tabs');
+const vname = document.getElementById('vname');
+let current = 0;
+
+function renderTabs(){
+  tabs.innerHTML = variants.map(function(v,i){
+    return '<button class="tab'+(i===current?' active':'')+'" type="button" data-i="'+i+'"><i>'+String(i+1).padStart(2,'0')+'</i>'+v.name+'</button>';
+  }).join('');
+  Array.from(tabs.querySelectorAll('.tab')).forEach(function(btn){
+    btn.addEventListener('click', function(){ show(Number(btn.dataset.i)); });
+  });
+}
+
+function show(i){
+  current = (i + variants.length) % variants.length;
+  const v = variants[current];
+  frame.srcdoc = v.build();
+  vname.textContent = String(current+1).padStart(2,'0') + ' · ' + v.name;
+  renderTabs();
+  const active = tabs.querySelector('.tab.active');
+  if(active && active.scrollIntoView){ active.scrollIntoView({inline:'center',block:'nearest'}); }
+}
+
+document.getElementById('prev').addEventListener('click', function(){ show(current-1); });
+document.getElementById('next').addEventListener('click', function(){ show(current+1); });
+document.getElementById('open').addEventListener('click', function(){
+  const v = variants[current];
+  const w = window.open('', '_blank');
+  if(w){ w.document.open(); w.document.write(v.build()); w.document.close(); }
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'ArrowLeft'){ show(current-1); }
+  if(e.key === 'ArrowRight'){ show(current+1); }
+});
+show(0);
+</script>
+</body>
+</html>
