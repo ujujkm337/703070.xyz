@@ -202,6 +202,9 @@ def main():
         sub = host[: -(len(ZONE_NAME) + 1)]
         info = grouped[host]
         probe_data = probes.get(host, {})
+        # Portfolio only lists sites that currently answer with HTTP 200
+        if probe_data.get("httpStatus") != 200:
+            continue
         custom = meta.get(sub, {})
         record_types = sorted(info["recordTypes"])
         targets = info["targets"]
@@ -258,7 +261,7 @@ def main():
     (DIST_DIR / ".nojekyll").write_text("", encoding="utf-8")
     (DIST_DIR / "CNAME").write_text(ZONE_NAME + "\n", encoding="utf-8")
 
-    print(f"Built portfolio: {len(domains)} domains, {online} online -> {DIST_DIR}")
+    print(f"Built portfolio: {len(domains)} domains with HTTP 200 -> {DIST_DIR}")
     for d in domains:
         print(f"  {d['status']:7} {d['httpStatus']:>3}  {d['host']}")
 

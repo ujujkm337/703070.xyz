@@ -2,7 +2,7 @@
 
 Portfolio and live subdomain dashboard for `703070.xyz`.
 
-The site pulls every A/AAAA/CNAME subdomain from Cloudflare DNS, probes HTTPS status/title/description, and deploys a static page to GitHub Pages every 6 hours (plus on pushes and manual runs).
+The site pulls every A/AAAA/CNAME subdomain from Cloudflare DNS, probes HTTPS status/title/description, keeps only sites that answer with HTTP 200, and deploys a static page to GitHub Pages every 6 hours (plus on pushes and manual runs).
 
 ## Structure
 
