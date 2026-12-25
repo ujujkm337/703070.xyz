@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-25T04:35:11+00:00",
+  "generatedAt": "2026-12-25T09:35:44+00:00",
   "zone": "703070.xyz",
-  "count": 1,
-  "online": 1,
+  "count": 2,
+  "online": 2,
   "domains": [
     {
       "host": "rule34.703070.xyz",
@@ -22,8 +22,29 @@
       "target": "ujujkm337.github.io",
       "status": "online",
       "httpStatus": 200,
-      "latencyMs": 36,
-      "checkedAt": "2026-12-25T04:35:11+00:00"
+      "latencyMs": 206,
+      "checkedAt": "2026-12-25T09:35:44+00:00"
+    },
+    {
+      "host": "ai.703070.xyz",
+      "sub": "ai",
+      "url": "https://ai.703070.xyz/",
+      "title": "AI",
+      "description": "Личный AI-ассистент и эксперименты с языковыми моделями на домашнем сервере.",
+      "tags": [
+        "AI",
+        "Инструменты"
+      ],
+      "icon": "AI",
+      "kind": "Home server",
+      "recordTypes": [
+        "CNAME"
+      ],
+      "target": "ujujkm337.github.io",
+      "status": "online",
+      "httpStatus": 200,
+      "latencyMs": 228,
+      "checkedAt": "2026-12-25T09:35:44+00:00"
     }
   ]
 }
