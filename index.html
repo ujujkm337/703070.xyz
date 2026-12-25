@@ -8,7 +8,7 @@
       name="description"
       content="703070.xyz — портфолио личных проектов и поддоменов: сервисы, эксперименты и инструменты в одном месте."
     />
-    <meta name="theme-color" content="#0c0e11" />
+    <meta name="theme-color" content="#f2efe7" />
     <link rel="canonical" href="https://703070.xyz/" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,101 +29,32 @@
     </script>
   </head>
   <body>
-    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="wrap">
+      <header class="site-header">
+        <a class="logo" href="/">703070<span>.xyz</span></a>
+        <div class="tag" id="header-tag">ПОРТФОЛИО / ЗАГРУЗКА…</div>
+      </header>
 
-    <header class="topbar">
-      <div class="topbar-inner">
-        <a class="brand" href="/" aria-label="703070.xyz — на главную">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 40 40" width="36" height="36">
-              <rect width="40" height="40" rx="11" fill="#ff5a36" />
-              <path d="M11 12h16.5v5.2H16.8v3.4h9.1v4.9h-9.1V28H11V12Z" fill="#0c0e11" />
-            </svg>
-          </span>
-          <span class="brand-text">
-            <span class="brand-name">703070</span>
-            <span class="brand-domain">.xyz</span>
-          </span>
-        </a>
-
-        <nav class="topnav" aria-label="Навигация">
-          <a href="#services">Сервисы</a>
-          <a href="#about">О сайте</a>
-          <a class="topnav-cta" href="https://github.com/ujujkm337" target="_blank" rel="noopener noreferrer">
-            GitHub <span aria-hidden="true">↗</span>
-          </a>
-        </nav>
-      </div>
-    </header>
-
-    <main>
       <section class="hero">
-        <div class="hero-inner">
-          <p class="eyebrow">ЛИЧНАЯ ИНФРАСТРУКТУРА · 703070.XYZ</p>
-          <h1>Все мои проекты<br />в <span class="accent">одном месте.</span></h1>
-          <p class="hero-sub">
-            Автоматически собранный список поддоменов: сервисы, эксперименты и полезные инструменты. Нажми на карточку,
-            чтобы открыть сайт.
-          </p>
-          <div class="hero-stats" aria-live="polite">
-            <div class="stat">
-              <span class="stat-value" id="stat-total">—</span>
-              <span class="stat-label">поддоменов</span>
-            </div>
-            <div class="stat">
-              <span class="stat-value" id="stat-online">—</span>
-              <span class="stat-label">отвечают</span>
-            </div>
-            <div class="stat">
-              <span class="stat-value stat-mono" id="stat-updated">—</span>
-              <span class="stat-label">обновлено</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="services" id="services">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">ПОДДОМЕНЫ</p>
-            <h2>Сервисы</h2>
-          </div>
-          <div class="tools">
-            <label class="search">
-              <span class="search-icon" aria-hidden="true">⌕</span>
-              <input id="search" type="search" placeholder="Найти сервис…" autocomplete="off" aria-label="Поиск по сервисам" />
-            </label>
-            <div class="filters" id="filters" role="group" aria-label="Фильтр по статусу"></div>
-          </div>
-        </div>
-
-        <div class="grid" id="grid" aria-live="polite">
-          <div class="empty">Загружаю список поддоменов…</div>
-        </div>
-        <div class="empty hidden" id="no-results">Ничего не найдено. Попробуй другой запрос.</div>
-      </section>
-
-      <section class="about" id="about">
-        <div class="about-inner">
-          <div>
-            <p class="eyebrow">КАК ЭТО РАБОТАЕТ</p>
-            <h2>Список обновляется сам</h2>
-          </div>
+        <h1>Цифровые<br />сервисы <span class="red">703070</span></h1>
+        <div class="hero-side">
           <p>
-            Сайт раз в несколько часов забирает DNS-записи домена <code>703070.xyz</code>, проверяет, какие
-            поддомены отвечают, и пересобирает эту страницу. Новые поддомены появляются здесь автоматически — без
-            ручного редактирования.
+            Личные проекты и инфраструктура на одном домене. Список обновляется автоматически по данным DNS — на
+            витрине только сайты, которые отвечают HTTP 200.
           </p>
+          <div class="hero-meta" id="hero-meta">—</div>
         </div>
       </section>
-    </main>
 
-    <footer class="footer">
-      <div class="footer-inner">
-        <span>© <span id="year"></span> 703070.xyz</span>
-        <span class="footer-meta">Данные проверяются автоматически · <span id="footer-updated">—</span></span>
+      <div class="grid" id="grid" aria-live="polite">
+        <div class="empty">Загружаю список сервисов…</div>
       </div>
-    </footer>
+
+      <footer class="site-footer">
+        <span>© <span id="year"></span> 703070.xyz</span>
+        <span id="footer-updated">ОБНОВЛЕНО АВТОМАТИЧЕСКИ</span>
+      </footer>
+    </div>
 
     <script src="app.js"></script>
   </body>
