@@ -41,7 +41,7 @@ a {
   align-items: center;
   gap: 16px;
   padding: 20px 0 18px;
-  border-top: 5px solid #141414;
+  border-top: none;
   border-bottom: 5px solid #141414;
 }
 
@@ -259,7 +259,7 @@ a {
 
   .site-header {
     padding: 16px 0 14px;
-    border-top-width: 4px;
+    border-top: none;
     border-bottom-width: 4px;
     gap: 10px;
   }
