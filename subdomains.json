@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-25T23:02:36+00:00",
+  "generatedAt": "2026-12-26T06:10:12+00:00",
   "zone": "703070.xyz",
-  "count": 3,
-  "online": 3,
+  "count": 4,
+  "online": 4,
   "domains": [
     {
       "host": "rule34.703070.xyz",
@@ -22,8 +22,8 @@
       "target": "ujujkm337.github.io",
       "status": "online",
       "httpStatus": 200,
-      "latencyMs": 134,
-      "checkedAt": "2026-12-25T23:02:36+00:00"
+      "latencyMs": 302,
+      "checkedAt": "2026-12-26T06:10:12+00:00"
     },
     {
       "host": "ai.703070.xyz",
@@ -43,8 +43,8 @@
       "target": "ujujkm337.github.io",
       "status": "online",
       "httpStatus": 200,
-      "latencyMs": 225,
-      "checkedAt": "2026-12-25T23:02:36+00:00"
+      "latencyMs": 334,
+      "checkedAt": "2026-12-26T06:10:12+00:00"
     },
     {
       "host": "api.703070.xyz",
@@ -63,8 +63,28 @@
       "target": "100::",
       "status": "online",
       "httpStatus": 200,
-      "latencyMs": 95,
-      "checkedAt": "2026-12-25T23:02:36+00:00"
+      "latencyMs": 98,
+      "checkedAt": "2026-12-26T06:10:12+00:00"
+    },
+    {
+      "host": "api.chat.703070.xyz",
+      "sub": "api.chat",
+      "url": "https://api.chat.703070.xyz/",
+      "title": "API Chat — api.chat.703070.xyz",
+      "description": "API Chat — голосовой чат с ИИ через свой OpenAI-совместимый API-ключ: текст, голос, файлы, TTS.",
+      "tags": [
+        "GitHub Pages"
+      ],
+      "icon": "AP",
+      "kind": "GitHub Pages",
+      "recordTypes": [
+        "CNAME"
+      ],
+      "target": "ujujkm337.github.io",
+      "status": "online",
+      "httpStatus": 200,
+      "latencyMs": 174,
+      "checkedAt": "2026-12-26T06:10:12+00:00"
     }
   ]
 }
